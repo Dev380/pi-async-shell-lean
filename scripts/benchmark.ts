@@ -33,9 +33,9 @@ type Measurement = {
 type Variant = { id: string; extensionPath?: string };
 type Configuration = { activeToolNames: string[]; tools: { name: string; tokens: number }[]; tokens: number };
 
-function run(command: string, args: string[], cwd?: string): Promise<RunResult> {
+function run(command: string, args: string[], cwd?: string, env?: NodeJS.ProcessEnv): Promise<RunResult> {
   return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { cwd, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+    const child = spawn(command, args, { cwd, env, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
     let stdout = "";
     let stderr = "";
     child.stdout.on("data", (chunk) => {
@@ -85,7 +85,12 @@ async function measure({ id, extensionPath }: Variant, piModule: string): Promis
       loadSubagentTools: false,
     };
     await writeFile(inputPath, `${JSON.stringify(input, null, 2)}\n`, "utf8");
-    const result = await run(process.execPath, [workerPath, inputPath], cwd);
+    const result = await run(process.execPath, [workerPath, inputPath], cwd, {
+      ...process.env,
+      // The runtime renders the resolved shell into shell_start's description.
+      // Pin it so the measurement does not depend on the host's /bin/bash.
+      PI_ASYNC_SHELL: "/bin/bash",
+    });
     if (result.code !== 0) throw new Error(`${id}: measurement failed\n${result.stderr || result.stdout}`);
     return JSON.parse(await readFile(resultPath, "utf8")) as Measurement;
   } finally {
@@ -131,7 +136,7 @@ const next = {
   estimator: "fixed character proxy: ceil(characters / 4)",
   piVersion: [...piVersions][0],
   method:
-    "One Pi process per variant, empty cwd, HOME and agent dir, no auth, no skills, no context files, with a no-extension run subtracted. Counts every active tool's name, description and schema, its system-prompt snippet, and its guidelines, plus anything before_agent_start adds. Built-in tools, slash commands and runtime UI are excluded.",
+    "One Pi process per variant, empty cwd, HOME and agent dir, no auth, no skills, no context files, with a no-extension run subtracted. Counts every active tool's name, description and schema, its system-prompt snippet, and its guidelines, plus anything before_agent_start adds. Built-in tools, slash commands and runtime UI are excluded. PI_ASYNC_SHELL is pinned so the runtime's rendered shell policy does not depend on the host.",
   note: "Both extensions register their tools as active, non-deferred tools, so this is what the model reads on every request.",
   upstream: { tokens: upstreamTokens, tools: costs.upstream.tools },
   lean: { tokens: leanTokens, tools: costs.lean.tools },
@@ -142,7 +147,9 @@ const serialized = `${JSON.stringify(next, null, 2)}\n`;
 
 console.log(`Pi ${next.piVersion}`);
 console.log(`  upstream ${upstreamTokens} tokens, ${costs.upstream.tools.length} tools`);
+for (const tool of costs.upstream.tools) console.log(`    ${tool.name}: ${tool.tokens}`);
 console.log(`  lean     ${leanTokens} tokens, ${costs.lean.tools.length} tools`);
+for (const tool of costs.lean.tools) console.log(`    ${tool.name}: ${tool.tokens}`);
 console.log(`  saved    ${saved} tokens (${next.savedPercent}%)`);
 
 if (check) {

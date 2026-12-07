@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "estimator": "fixed character proxy: ceil(characters / 4)",
   "piVersion": "1.7.0",
-  "method": "One Pi process per variant, empty cwd, HOME and agent dir, no auth, no skills, no context files, with a no-extension run subtracted. Counts every active tool's name, description and schema, its system-prompt snippet, and its guidelines, plus anything before_agent_start adds. Built-in tools, slash commands and runtime UI are excluded.",
+  "method": "One Pi process per variant, empty cwd, HOME and agent dir, no auth, no skills, no context files, with a no-extension run subtracted. Counts every active tool's name, description and schema, its system-prompt snippet, and its guidelines, plus anything before_agent_start adds. Built-in tools, slash commands and runtime UI are excluded. PI_ASYNC_SHELL is pinned so the runtime's rendered shell policy does not depend on the host.",
   "note": "Both extensions register their tools as active, non-deferred tools, so this is what the model reads on every request.",
   "upstream": {
-    "tokens": 2558,
+    "tokens": 2556,
     "tools": [
       {
         "name": "shell_start",
-        "tokens": 836
+        "tokens": 834
       },
       {
         "name": "shell_await",
@@ -46,6 +46,6 @@
       }
     ]
   },
-  "savedTokens": 2188,
+  "savedTokens": 2186,
   "savedPercent": 85.5
 }
