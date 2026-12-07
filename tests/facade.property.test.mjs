@@ -154,8 +154,8 @@ test("property: every facade event is reported under its runtime tool name", asy
       assert.equal(seen[0].toolName, `shell_${op}`);
       // The advanced bag is surfaced for the friction observer's shape fields.
       const expected = {
-        ...input,
         ...(bag && typeof bag === "object" && !Array.isArray(bag) ? bag : {}),
+        ...input,
       };
       assert.equal(JSON.stringify(seen[0].input), JSON.stringify(expected));
       // A call to any other tool is passed through untouched.

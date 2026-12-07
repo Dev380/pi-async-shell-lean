@@ -83,6 +83,8 @@ take one, so validation reports the missing `op`.
   its handlers run, and the advanced bag is surfaced so its shape detection still sees
   `mode`, `until` and friends. The stored trace, the polling detector and the review card are
   therefore unchanged, and they still never copy commands or output.
+- `op=help` rewrites the runtime's own prose to facade operations, so it never tells the model
+  to call `shell_send` or `shell_read`.
 - The whole result object, including `structuredContent`, is passed through, and the facade
   declares the union of the runtime's output schemas so codemode scripts still receive
   structured handles.

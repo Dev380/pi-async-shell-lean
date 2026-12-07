@@ -6,7 +6,7 @@ import { Type } from "typebox";
 
 const jiti = createJiti(import.meta.url, { moduleCache: false });
 const modulePath = fileURLToPath(new URL("../index.ts", import.meta.url));
-const { default: shellLean, createShellFacade, FACADE_NAME, targetParams } = await jiti.import(modulePath);
+const { default: shellLean, createShellFacade, FACADE_NAME, renameTools, targetParams } = await jiti.import(modulePath);
 
 const CTX = {
   cwd: process.cwd(),
@@ -162,6 +162,10 @@ test("op=help returns the runtime's own parameter schema and guidelines", async 
     assert.match(start, new RegExp(`"${field}"`));
   }
   assert.match(start, /Guidelines:/);
+  // The runtime's prose names its own tools; help points at the facade instead.
+  const body = start.split("\n").slice(2).join("\n");
+  assert.doesNotMatch(body, /shell_(start|await|read|promote|send|cancel|status)/);
+  assert.match(body, /shell` \(op `send`\)|shell \(op send\)/);
 });
 
 test("each operation routes to its runtime tool with translated parameters", async () => {
@@ -307,6 +311,13 @@ test("a runtime tool that is not registered reports availability instead of cras
   const [facade] = tools;
   const result = await execute(facade, { op: "start", command: "true" });
   assert.match(textOf(result), /shell start is unavailable/);
+});
+
+test("generated help text is renamed to the facade operations", () => {
+  assert.equal(renameTools("use `shell_send` for a pty"), "use `shell` (op `send`) for a pty");
+  assert.equal(renameTools("shell_read pages the log"), "shell (op read) pages the log");
+  const renamed = renameTools("shell_start shell_await shell_promote shell_cancel shell_status");
+  assert.doesNotMatch(renamed, /shell_(start|await|promote|cancel|status)/);
 });
 
 test("targetParams translates every handle shape the same way", () => {

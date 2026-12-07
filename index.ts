@@ -107,7 +107,7 @@ function runtimeEvent(event: string, payload: any): any {
   if ((event !== "tool_call" && event !== "tool_result") || !payload || typeof payload !== "object")
     return payload;
   if (payload.toolName !== FACADE_NAME) return payload;
-  const input = { ...(payload.input ?? {}), ...advancedFields(payload.input?.input) } as FacadeArgs;
+  const input = { ...advancedFields(payload.input?.input), ...(payload.input ?? {}) } as FacadeArgs;
   const target = toolNameFor(input.op);
   return target ? { ...payload, toolName: target, input } : payload;
 }
@@ -206,6 +206,33 @@ function targetParamsOrEmpty(params: FacadeArgs): FacadeArgs {
   }
 }
 
+/**
+ * The runtime's own prose names its tools. Replace those names with the facade
+ * operation so `op=help` never points at a tool that does not exist.
+ */
+const RENAMES: [RegExp, string][] = [
+  [/`shell_start`/g, "`shell` (op `start`)"],
+  [/\bshell_start\b/g, "shell (op start)"],
+  [/`shell_await`/g, "`shell` (op `await`)"],
+  [/\bshell_await\b/g, "shell (op await)"],
+  [/`shell_read`/g, "`shell` (op `read`)"],
+  [/\bshell_read\b/g, "shell (op read)"],
+  [/`shell_promote`/g, "`shell` (op `promote`)"],
+  [/\bshell_promote\b/g, "shell (op promote)"],
+  [/`shell_send`/g, "`shell` (op `send`)"],
+  [/\bshell_send\b/g, "shell (op send)"],
+  [/`shell_cancel`/g, "`shell` (op `cancel`)"],
+  [/\bshell_cancel\b/g, "shell (op cancel)"],
+  [/`shell_status`/g, "`shell` (op `status`)"],
+  [/\bshell_status\b/g, "shell (op status)"],
+];
+
+export function renameTools(text: string): string {
+  let out = text;
+  for (const [pattern, replacement] of RENAMES) out = out.replace(pattern, replacement);
+  return out;
+}
+
 /** What `op=help` prints: the runtime's own description, schema and guidelines. */
 function formatHelp(requested: string | undefined, tools: Map<string, CapturedTool>): string {
   const operation = requested?.trim();
@@ -222,11 +249,15 @@ function formatHelp(requested: string | undefined, tools: Map<string, CapturedTo
   return [
     `${operation}: ${toolName}`,
     "",
-    tool.description ?? "",
-    "",
-    "Parameters:",
-    JSON.stringify(tool.parameters, null, 2),
-    ...(guidelines.length > 0 ? ["", "Guidelines:", ...guidelines] : []),
+    renameTools(
+      [
+        tool.description ?? "",
+        "",
+        "Parameters:",
+        JSON.stringify(tool.parameters, null, 2),
+        ...(guidelines.length > 0 ? ["", "Guidelines:", ...guidelines] : []),
+      ].join("\n"),
+    ),
   ].join("\n");
 }
 
