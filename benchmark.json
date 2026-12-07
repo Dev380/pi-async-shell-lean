@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "estimator": "fixed character proxy: ceil(characters / 4)",
+  "piVersion": "1.7.0",
+  "method": "One Pi process per variant, empty cwd, HOME and agent dir, no auth, no skills, no context files, with a no-extension run subtracted. Counts every active tool's name, description and schema, its system-prompt snippet, and its guidelines, plus anything before_agent_start adds. Built-in tools, slash commands and runtime UI are excluded.",
+  "note": "Both extensions register their tools as active, non-deferred tools, so this is what the model reads on every request.",
+  "upstream": {
+    "tokens": 2558,
+    "tools": [
+      {
+        "name": "shell_start",
+        "tokens": 836
+      },
+      {
+        "name": "shell_await",
+        "tokens": 575
+      },
+      {
+        "name": "shell_read",
+        "tokens": 485
+      },
+      {
+        "name": "shell_promote",
+        "tokens": 142
+      },
+      {
+        "name": "shell_send",
+        "tokens": 240
+      },
+      {
+        "name": "shell_cancel",
+        "tokens": 192
+      },
+      {
+        "name": "shell_status",
+        "tokens": 88
+      }
+    ]
+  },
+  "lean": {
+    "tokens": 370,
+    "tools": [
+      {
+        "name": "shell",
+        "tokens": 370
+      }
+    ]
+  },
+  "savedTokens": 2188,
+  "savedPercent": 85.5
+}
