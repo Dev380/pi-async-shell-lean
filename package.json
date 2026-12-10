@@ -1,62 +1,55 @@
 {
-  "name": "pi-async-shell-lean",
-  "version": "0.1.0",
-  "type": "module",
-  "description": "Lean Pi version of pi-async-shell: the full async shell runtime behind one compact tool.",
-  "license": "MIT",
-  "publishConfig": {
-    "access": "public"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Dev380/pi-async-shell-lean.git"
-  },
-  "keywords": [
-    "pi-package",
-    "pi-extension",
-    "shell",
-    "async",
-    "background",
-    "pty",
-    "token-efficient"
-  ],
-  "files": [
-    "index.ts",
-    "README.md",
-    "MAINTENANCE.md",
-    "LICENSE"
-  ],
-  "engines": {
-    "node": ">=22.19.0"
-  },
-  "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "typecheck": "tsc -p tsconfig.json",
-    "benchmark": "node --experimental-strip-types scripts/benchmark.ts",
-    "benchmark:check": "node --experimental-strip-types scripts/benchmark.ts --check",
-    "check": "npm run typecheck && npm test && npm run benchmark:check"
-  },
-  "dependencies": {
-    "pi-async-shell": "github:Dev380/pi-async-shell#ae15702"
-  },
-  "peerDependencies": {
-    "@earendil-works/pi-ai": ">=1.1.0",
-    "@earendil-works/pi-coding-agent": ">=1.1.0",
-    "@earendil-works/pi-tui": ">=1.1.0",
-    "typebox": "*"
-  },
-  "devDependencies": {
-    "@earendil-works/pi-ai": "1.7.0",
-    "@earendil-works/pi-coding-agent": "1.7.0",
-    "@earendil-works/pi-tui": "1.7.0",
-    "fast-check": "4.11.0",
-    "jiti": "2.7.0",
-    "typebox": "1.4.7",
-    "typescript": "5.9.3"
-  },
-  "pi": {
-    "extensions": [
-      "./index.ts"
-    ]
-  }
+	"name": "pi-async-shell-lean",
+	"version": "0.1.1",
+	"type": "module",
+	"description": "Lean Pi version of pi-async-shell: the full async shell runtime behind one compact tool.",
+	"license": "MIT",
+	"publishConfig": {
+		"access": "public"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Dev380/pi-async-shell-lean.git"
+	},
+	"keywords": [
+		"pi-package",
+		"pi-extension",
+		"shell",
+		"async",
+		"background",
+		"pty",
+		"token-efficient"
+	],
+	"files": ["index.ts", "README.md", "MAINTENANCE.md", "LICENSE"],
+	"engines": {
+		"node": ">=22.19.0"
+	},
+	"scripts": {
+		"test": "node --test tests/*.test.mjs",
+		"typecheck": "tsc -p tsconfig.json",
+		"benchmark": "node --experimental-strip-types scripts/benchmark.ts",
+		"benchmark:check": "node --experimental-strip-types scripts/benchmark.ts --check",
+		"check": "npm run typecheck && npm test && npm run benchmark:check"
+	},
+	"dependencies": {
+		"pi-async-shell": "github:Dev380/pi-async-shell#ae15702"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-ai": ">=1.1.0",
+		"@earendil-works/pi-coding-agent": ">=1.1.0",
+		"@earendil-works/pi-tui": ">=1.1.0",
+		"typebox": "*"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-ai": "1.7.0",
+		"@earendil-works/pi-coding-agent": "1.7.0",
+		"@earendil-works/pi-tui": "1.7.0",
+		"fast-check": "4.11.0",
+		"jiti": "2.7.0",
+		"typebox": "1.4.7",
+		"typescript": "5.9.3"
+	},
+	"pi": {
+		"extensions": ["./index.ts"]
+	}
 }
