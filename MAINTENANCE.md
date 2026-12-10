@@ -5,7 +5,17 @@ surfaces it depends on; everything else is upstream's business.
 
 ## Pinned pieces
 
-- `pi-async-shell` is pinned in `package.json` (currently `0.2.8`).
+- `pi-async-shell` is pinned in `package.json` to a commit on the `Dev380` fork rather than
+  to a release. Upstream `0.2.8` and `0.3.0` cannot run from an installed package at all:
+  their supervisors are plain `.mjs` files started with a bare `node`, and they import
+  `identity.ts` (`0.3.0`: `records.ts`). Node refuses to strip types under `node_modules`,
+  so the supervisor dies on that import and the execution reads `running` with an empty log
+  forever. It only works from a source checkout, which is where upstream's tests run.
+  The fork branch `fix/supervisor-typescript-imports` makes the supervisors plain
+  JavaScript, settles an execution whose supervisor exits without sealing an outcome, and
+  keeps the supervisor's own stderr in `supervisor.log`. Point the pin at a release once
+  upstream ships it; `node scripts/repro-node-modules.mjs` in the fork reproduces the
+  original failure against any affected version in one command.
 - The facade imports the runtime through `pi-async-shell/src/extension.ts`.
 - The types in `index.ts` are the runtime's own `ToolDefinition`s, captured at registration.
 

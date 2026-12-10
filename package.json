@@ -37,7 +37,7 @@
     "check": "npm run typecheck && npm test && npm run benchmark:check"
   },
   "dependencies": {
-    "pi-async-shell": "0.2.8"
+    "pi-async-shell": "github:Dev380/pi-async-shell#ae15702"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": ">=1.1.0",
