@@ -20,7 +20,12 @@
 		"pty",
 		"token-efficient"
 	],
-	"files": ["index.ts", "README.md", "MAINTENANCE.md", "LICENSE"],
+	"files": [
+		"index.ts",
+		"README.md",
+		"MAINTENANCE.md",
+		"LICENSE"
+	],
 	"engines": {
 		"node": ">=22.19.0"
 	},
@@ -32,7 +37,7 @@
 		"check": "npm run typecheck && npm test && npm run benchmark:check"
 	},
 	"dependencies": {
-		"pi-async-shell": "github:Dev380/pi-async-shell#ae15702"
+		"pi-async-shell": "github:Dev380/pi-async-shell#b9b61c9"
 	},
 	"peerDependencies": {
 		"@earendil-works/pi-ai": ">=1.1.0",
@@ -50,6 +55,8 @@
 		"typescript": "5.9.3"
 	},
 	"pi": {
-		"extensions": ["./index.ts"]
+		"extensions": [
+			"./index.ts"
+		]
 	}
 }
