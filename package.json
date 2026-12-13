@@ -1,6 +1,6 @@
 {
 	"name": "pi-async-shell-lean",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"type": "module",
 	"description": "Lean Pi version of pi-async-shell: the full async shell runtime behind one compact tool.",
 	"license": "MIT",
