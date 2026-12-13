@@ -22,6 +22,9 @@ jobs:
         with:
           node-version: 26.12.1
 
-      - run: npm ci --ignore-scripts
+      # `allow-git` defaults to `all` in npm 11 and to refusing git dependencies
+      # in npm 12. The runtime is pinned to a fork commit, so the flag keeps the
+      # install working when the runner's npm moves; npm 11 accepts it as is.
+      - run: npm ci --ignore-scripts --allow-git=all
 
       - run: npm run check
