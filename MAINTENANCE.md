@@ -6,16 +6,23 @@ surfaces it depends on; everything else is upstream's business.
 ## Pinned pieces
 
 - `pi-async-shell` is pinned in `package.json` to a commit on the `Dev380` fork rather than
-  to a release. Upstream `0.2.8` and `0.3.0` cannot run from an installed package at all:
-  their supervisors are plain `.mjs` files started with a bare `node`, and they import
-  `identity.ts` (`0.3.0`: `records.ts`). Node refuses to strip types under `node_modules`,
-  so the supervisor dies on that import and the execution reads `running` with an empty log
-  forever. It only works from a source checkout, which is where upstream's tests run.
-  The fork branch `fix/supervisor-typescript-imports` makes the supervisors plain
-  JavaScript, settles an execution whose supervisor exits without sealing an outcome, and
-  keeps the supervisor's own stderr in `supervisor.log`. Point the pin at a release once
-  upstream ships it; `node scripts/repro-node-modules.mjs` in the fork reproduces the
-  original failure against any affected version in one command.
+  to a release. Every release, `0.2.8` through `0.3.0`, cannot run from an installed
+  package at all: the supervisors are plain `.mjs` files started with a bare `node`, and
+  they import `identity.ts` (`0.3.0` also `records.ts` through `supervisor-control.mjs`).
+  Node refuses to strip types under `node_modules`, so the supervisor dies on that import
+  and the execution reads `running` with an empty log forever. It only works from a source
+  checkout, which is where upstream's tests run.
+
+  The pin is the branch `fix/supervisor-typescript-imports-main`, which is upstream
+  `v0.3.0` plus the fix: the supervisors import only `node:` and `.mjs` modules, the record
+  primitives live in `supervisor-io.mjs` with a shipped `.d.mts` declaration, `pid.json` is
+  written by the spawning side, an execution whose supervisor exits without sealing an
+  outcome fails instead of hanging, and the supervisor's own stderr is kept in
+  `supervisor.log`. A `v0.2.8`-based branch, `fix/supervisor-typescript-imports`, carries
+  the same fix for anyone who cannot move to `0.3.0`.
+
+  Return the pin to a release once upstream ships this. `node scripts/repro-node-modules.mjs`
+  in the fork reproduces the original failure against any affected version in one command.
 - The facade imports the runtime through `pi-async-shell/src/extension.ts`.
 - The types in `index.ts` are the runtime's own `ToolDefinition`s, captured at registration.
 

@@ -19,9 +19,9 @@ the runtime's tools get registered twice.
 ## Always-on cost
 
 <!-- benchmark:start -->
-| Configuration | Upstream `pi-async-shell@0.2.8` | Lean | Saved |
+| Configuration | Upstream `pi-async-shell@0.3.0` | Lean | Saved |
 | --- | ---: | ---: | ---: |
-| Active tools | 2,556 (7 tools) | 370 (1 tool) | **2,186 (85.5%)** |
+| Active tools | 2,009 (7 tools) | 370 (1 tool) | **1,639 (81.6%)** |
 
 Measured on Pi 1.7.0 with `npm run benchmark`, which runs one process per variant with an
 empty working directory and home and subtracts a no-extension baseline. It counts every

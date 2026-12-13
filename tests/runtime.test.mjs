@@ -21,9 +21,21 @@ const registryPath = fileURLToPath(
   new URL("../node_modules/pi-async-shell/src/core/registry.ts", import.meta.url),
 );
 
+// The registry settles an execution by writing records, and it writes some of
+// them after the call that caused them returns. Removing the directory in a
+// `finally` therefore races a rename the runtime still has in flight, which
+// surfaces as an unhandled rejection attributed to this test. Defer the removal
+// to process exit instead, when no callback is left to run.
+const temporaryDirectories = new Set();
+process.once("exit", () => {
+  for (const path of temporaryDirectories) rmSync(path, { recursive: true, force: true });
+  temporaryDirectories.clear();
+});
+
 test("the installed runtime executes a command instead of hanging", async () => {
   const { ShellRegistry } = await jiti.import(registryPath);
   const cwd = mkdtempSync(join(tmpdir(), "pas-lean-runtime-"));
+  temporaryDirectories.add(cwd);
   const registry = new ShellRegistry({
     cwd,
     sessionId: "lean-runtime-test",
@@ -37,6 +49,5 @@ test("the installed runtime executes a command instead of hanging", async () => 
     assert.equal((await registry.read({ id: handle.id })).text, "lean-runtime-ok");
   } finally {
     await registry.shutdown("quit");
-    rmSync(cwd, { recursive: true, force: true });
   }
 });

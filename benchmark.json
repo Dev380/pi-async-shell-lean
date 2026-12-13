@@ -5,35 +5,35 @@
   "method": "One Pi process per variant, empty cwd, HOME and agent dir, no auth, no skills, no context files, with a no-extension run subtracted. Counts every active tool's name, description and schema, its system-prompt snippet, and its guidelines, plus anything before_agent_start adds. Built-in tools, slash commands and runtime UI are excluded. PI_ASYNC_SHELL is pinned so the runtime's rendered shell policy does not depend on the host.",
   "note": "Both extensions register their tools as active, non-deferred tools, so this is what the model reads on every request.",
   "upstream": {
-    "tokens": 2556,
+    "tokens": 2009,
     "tools": [
       {
         "name": "shell_start",
-        "tokens": 834
+        "tokens": 605
       },
       {
         "name": "shell_await",
-        "tokens": 575
+        "tokens": 463
       },
       {
         "name": "shell_read",
-        "tokens": 485
+        "tokens": 370
       },
       {
         "name": "shell_promote",
-        "tokens": 142
+        "tokens": 123
       },
       {
         "name": "shell_send",
-        "tokens": 240
+        "tokens": 201
       },
       {
         "name": "shell_cancel",
-        "tokens": 192
+        "tokens": 181
       },
       {
         "name": "shell_status",
-        "tokens": 88
+        "tokens": 66
       }
     ]
   },
@@ -46,6 +46,6 @@
       }
     ]
   },
-  "savedTokens": 2186,
-  "savedPercent": 85.5
+  "savedTokens": 1639,
+  "savedPercent": 81.6
 }
